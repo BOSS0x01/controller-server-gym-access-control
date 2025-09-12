@@ -133,22 +133,22 @@ if __name__ == "__main__":
         # print("\n---==userauthorize==---")
         # controller.get_device_data('userauthorize')
 
-        # print("\n--- Testing get_device_params ---")
-        # controller.get_device_params()
+        print("\n--- Testing get_device_params ---")
+        controller.get_device_params()
         # print("\n--- ZIKITI ---")
         # controller.control_device()
-        print("\n--- Testing get_rt_log in loop ---")
-        while True:
-            log_data = controller.get_rt_log()
-            if log_data:
-                parts = log_data.strip().split(',')
-                if len(parts) >= 4:
-                    card_no = parts[2]
-                    door_id = int(parts[3])
-                    print(f"Parsed card_no: {card_no}, door_id: {door_id}")
-                    if card_no == "391111153413836":
-                        print(f"Card {card_no} detected, triggering control_device on door {door_id}")
-                        controller.control_device(operation_id=1, door_id=door_id)
-            time.sleep(1)
+        # print("\n--- Testing get_rt_log in loop ---")
+        # while True:
+        #     log_data = controller.get_rt_log()
+        #     if log_data:
+        #         parts = log_data.strip().split(',')
+        #         if len(parts) >= 4:
+        #             card_no = parts[2]
+        #             door_id = int(parts[3])
+        #             print(f"Parsed card_no: {card_no}, door_id: {door_id}")
+        #             if card_no == "391111153413836":
+        #                 print(f"Card {card_no} detected, triggering control_device on door {door_id}")
+        #                 controller.control_device(operation_id=1, door_id=door_id)
+        #     time.sleep(1)
         # print("\n--- Testing deconnect ---")
         # controller.deconnect()

@@ -23,6 +23,7 @@
 ## Usage
 
 ### 1. Device Library
+
 - Import and use `NFIDController` from `controller_lib.py`:
   ```python
   from controller_lib import NFIDController
@@ -37,6 +38,7 @@
   ```
 
 ### 2. Running the Flask Server
+
 - Start the server:
   ```sh
   python app_flask.py
@@ -47,16 +49,19 @@
   - `POST /stop_rtlog` — Stop the RTLog monitoring thread.
 
 ### 3. RTLog Monitoring
+
 - The Flask app starts a background thread that monitors RTLog events.
 - When a specific card number is detected, it triggers the door control automatically.
 - You can customize the card number to watch in `app_flask.py` (`card_to_watch`).
 
 ## Notes
+
 - Make sure the device is powered and connected to the network.
 - Check your device SDK documentation for more details on parameter formats and supported operations.
 - If you encounter DLL errors, double-check Python/DLL architecture compatibility and DLL location.
 
 ## Troubleshooting
+
 - **DLL not found:** Place `plcommpro.dll` in `System32`, `SysWOW64`, or your project folder and use the correct path in your code.
 - **WinError 193:** Python and DLL architectures must match (both 32-bit or both 64-bit).
 - **Device not responding:** Check network, device power, and parameter formats.
